@@ -156,6 +156,8 @@ span.nav-user { cursor: default; }
 }
 @media (max-width: 640px) {
     .nav-app, .nav-links { gap: 12px; }
+    /* Nama aplikasi yang panjang turun baris, tidak mendorong tombol Menu keluar layar. */
+    .nav-brand-wrap { flex: 0 1 auto; min-width: 0; white-space: normal; line-height: 1.2; }
     .nav-user { padding-left: 12px; }
     .nav-user-name, .nav-logout-label { display: none; }
     .nav-logout { width: 36px; height: 36px; padding: 0; }
@@ -431,12 +433,26 @@ a.module:hover { background: color-mix(in srgb, var(--color-text) 5%, transparen
 .code-reveal .code-input, .code-reveal .has-reveal { padding-right: 56px; }
 .code-reveal-toggle { position: absolute; top: 50%; right: 6px; transform: translateY(-50%); min-height: 44px; min-width: 44px; padding: 0; justify-content: center; }
 @media (max-width: 640px) {
-    /* Di HP kolom kode kelas harus langsung terlihat tanpa menggulir. */
-    .auth-class { align-content: start; }
-    .auth-class .auth-poster { gap: 16px; padding: 20px 16px; }
-    .auth-class .auth-headline { font-size: 36px; margin-top: 8px; }
-    .auth-class .auth-poster-foot { display: none; }
-    .auth-class .auth-panel { padding: 20px 16px 32px; justify-content: flex-start; }
+    /* Susunan HP: poster mengisi sisa layar, formulir menempel di bawah. */
+    .auth { min-height: 100dvh; grid-template-rows: 1fr auto; }
+    .auth-poster { gap: 24px; padding: 24px 20px; }
+    .auth-headline { font-size: clamp(40px, 12vw, 60px); margin-top: 10px; }
+    .auth-facts { font-size: 12px; line-height: 1.35; }
+    .auth-facts strong { font-size: 20px; }
+    .auth-poster-foot { flex-wrap: wrap; gap: 4px 16px; font-size: 13px; }
+    .auth-panel { padding: 24px 20px; }
+    .auth-form { gap: 14px; }
+    .auth-form h2 { font-size: 24px; }
+    /* Huruf di bawah 16px membuat iPhone memperbesar layar saat kolom disentuh. */
+    input.input, select.input, textarea.input { font-size: 16px; }
+    input.input.code-input { font-size: 26px; }
+}
+/* HP pendek: poster dipadatkan supaya tombol Masuk tetap terlihat. */
+@media (max-width: 640px) and (max-height: 700px) {
+    .auth-poster { gap: 12px; padding: 16px 20px; }
+    .auth-headline { font-size: 30px; margin-top: 6px; }
+    .auth-poster-foot { display: none; }
+    .auth-panel { padding: 16px 20px; }
 }
 
 /* — scanner kelas — */

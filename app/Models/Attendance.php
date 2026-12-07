@@ -24,6 +24,7 @@ class Attendance extends Model
             'status' => AttendanceStatus::class,
             'source' => AttendanceSource::class,
             'recorded_at' => 'datetime',
+            'note' => 'encrypted',
         ];
     }
 

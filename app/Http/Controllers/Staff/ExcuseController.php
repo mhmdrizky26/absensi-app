@@ -11,6 +11,7 @@ use App\Http\Requests\Staff\ExcuseRequest;
 use App\Models\Attendance;
 use App\Models\Student;
 use App\Support\AttendanceWindow;
+use App\Support\EncryptedAttachment;
 use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
@@ -91,7 +92,7 @@ class ExcuseController extends Controller
             return back()->with('error', "Tidak ada hari yang dicatat untuk {$student->name}: rentang tanggal itu libur atau siswa sudah hadir.");
         }
 
-        $attachmentPath = $request->file('attachment')?->store('surat', 'local');
+        $attachmentPath = $request->hasFile('attachment') ? EncryptedAttachment::store($request->file('attachment'), 'surat') : null;
         $marked = [];
 
         foreach ($days as $date) {

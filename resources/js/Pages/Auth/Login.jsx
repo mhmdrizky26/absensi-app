@@ -102,7 +102,7 @@ export default function Login() {
                         </p>
 
                         <div className="auth-foot" style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                            <span className="text-muted">Tab gerbang atau guru mapel?</span>
+                            <span className="text-muted">Tab gerbang?</span>
                             <Link href="/kode">Masuk dengan kode</Link>
                         </div>
                     </form>

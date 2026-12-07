@@ -5,9 +5,9 @@ namespace App\Http\Controllers\Staff;
 use App\Enums\Role;
 use App\Http\Controllers\Controller;
 use App\Models\Attendance;
+use App\Support\EncryptedAttachment;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
-use Symfony\Component\HttpFoundation\StreamedResponse;
+use Illuminate\Http\Response;
 
 class AttachmentController extends Controller
 {
@@ -16,7 +16,7 @@ class AttachmentController extends Controller
      * kept on the private disk; a wali kelas sees only their own class's,
      * except on their duty day.
      */
-    public function show(Request $request, Attendance $attendance): StreamedResponse
+    public function show(Request $request, Attendance $attendance): Response
     {
         $user = $request->user();
 
@@ -26,6 +26,6 @@ class AttachmentController extends Controller
             403,
         );
 
-        return Storage::disk('local')->response($attendance->attachment_path);
+        return EncryptedAttachment::response($attendance->attachment_path);
     }
 }
