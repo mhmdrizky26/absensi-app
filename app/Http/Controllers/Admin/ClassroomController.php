@@ -117,6 +117,10 @@ class ClassroomController extends Controller
             return back()->with('error', "Kelas {$classroom->name} masih berisi siswa. Pindahkan siswanya dulu sebelum menghapus.");
         }
 
+        if ($classroom->attendances()->exists()) {
+            return back()->with('error', "Kelas {$classroom->name} punya riwayat absensi, jadi tidak bisa dihapus.");
+        }
+
         $classroom->delete();
 
         return back()->with('success', "Kelas {$classroom->name} dihapus.");

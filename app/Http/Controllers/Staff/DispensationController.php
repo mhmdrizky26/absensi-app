@@ -9,14 +9,15 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Staff\DispensationRequest;
 use App\Models\Dispensation;
 use App\Models\User;
+use App\Support\EncryptedAttachment;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 use InvalidArgumentException;
-use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class DispensationController extends Controller
 {
@@ -61,7 +62,7 @@ class DispensationController extends Controller
             'starts_on' => $request->date('from')->toDateString(),
             'ends_on' => $request->date('to')->toDateString(),
             'reason' => $request->validated('reason'),
-            'attachment_path' => $request->file('attachment')?->store('dispensasi', 'local'),
+            'attachment_path' => $request->hasFile('attachment') ? EncryptedAttachment::store($request->file('attachment'), 'dispensasi') : null,
             'requested_by' => $request->user()->id,
         ]);
 
@@ -119,12 +120,12 @@ class DispensationController extends Controller
         return back()->with('success', 'Pengajuan dispensasi dibatalkan.');
     }
 
-    public function attachment(Request $request, Dispensation $dispensation): StreamedResponse
+    public function attachment(Request $request, Dispensation $dispensation): HttpResponse
     {
         abort_if($dispensation->attachment_path === null, 404);
         abort_unless($this->visibleTo($request->user())->whereKey($dispensation->id)->exists(), 403);
 
-        return Storage::disk('local')->response($dispensation->attachment_path);
+        return EncryptedAttachment::response($dispensation->attachment_path);
     }
 
     /**

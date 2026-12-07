@@ -119,7 +119,7 @@ class PromoteStudents
             $result['left'] = count($leaverIds);
 
             $filesToDelete = $this->attachmentsOf($graduateIds);
-            // Riwayat absensi, log, dan dispensasi ikut terhapus lewat foreign key cascade.
+            // Riwayat absensi dan dispensasi ikut terhapus lewat foreign key cascade; log perubahan absen tetap disimpan.
             Student::query()->whereIn('id', $graduateIds)->delete();
             $result['graduated'] = count($graduateIds);
 

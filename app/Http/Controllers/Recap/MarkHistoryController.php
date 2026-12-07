@@ -47,7 +47,7 @@ class MarkHistoryController extends Controller
                     'from' => $log->from_status?->label(),
                     'to' => $log->to_status->label(),
                     'source' => $log->source->label(),
-                    'by' => $log->changer?->name,
+                    'by' => $log->changer?->name ?? $log->changed_by_name,
                     'reason' => $log->reason,
                     'at' => $log->created_at->toIso8601String(),
                 ])

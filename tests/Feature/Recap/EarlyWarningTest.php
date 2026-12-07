@@ -247,7 +247,7 @@ class EarlyWarningTest extends TestCase
     public function test_student_recap_modal_shows_one_students_semester(): void
     {
         $ayu = $this->studentWith('Ayu', ['2026-10-05' => 'S', '2026-10-06' => 'H']);
-        Attendance::query()->whereDate('date', '2026-10-05')->update(['note' => 'Demam']);
+        Attendance::query()->whereDate('date', '2026-10-05')->get()->each->update(['note' => 'Demam']);
         $dodi = $this->studentWith('Dodi', ['2026-10-05' => 'A'], $this->otherClassroom);
 
         $this->actingAs($this->wali)->getJson("/siswa-berisiko/{$ayu->id}")
